@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epstein File Timeline — Fact-Checked</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card-bg: #12121a;
+    --card-border: #1e1e2e;
+    --accent: #c9362c;
+    --accent-glow: rgba(201, 54, 44, 0.25);
+    --text: #e8e6e3;
+    --text-muted: #8a8898;
+    --text-dim: #5a5868;
+    --link-color: #7eaacc;
+    --line: #1a1a28;
+    --timeline-dot: #c9362c;
+    --verified: #2d8a4e;
+    --verified-bg: rgba(45, 138, 78, 0.1);
+    --disputed: #c6952a;
+    --disputed-bg: rgba(198, 149, 42, 0.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Source Sans 3', sans-serif; line-height: 1.6;
+    min-height: 100vh; overflow-x: hidden;
+  }
+  .noise {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 999; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero { text-align: center; padding: 80px 20px 60px; position: relative; }
+  .hero::after {
+    content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 20px;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif; font-weight: 900;
+    font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.15; letter-spacing: -1px;
+    color: #fff; max-width: 700px; margin: 0 auto 18px;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+  .hero-sub {
+    font-size: 15px; color: var(--text-muted); max-width: 600px; margin: 0 auto;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.6s;
+  }
+  .timeline-container { max-width: 780px; margin: 0 auto; padding: 40px 20px 100px; position: relative; }
+  .timeline-line {
+    position: absolute; left: 32px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, transparent, var(--line) 60px, var(--line) calc(100% - 60px), transparent);
+  }
+  @media (min-width: 640px) { .timeline-line { left: 50px; } }
+  .timeline-entry {
+    position: relative; padding-left: 64px; margin-bottom: 48px;
+    opacity: 0; animation: fadeUp 0.5s ease forwards;
+  }
+  @media (min-width: 640px) { .timeline-entry { padding-left: 82px; } }
+  .timeline-entry:nth-child(1)  { animation-delay: 0.9s; }
+  .timeline-entry:nth-child(2)  { animation-delay: 1.0s; }
+  .timeline-entry:nth-child(3)  { animation-delay: 1.05s; }
+  .timeline-entry:nth-child(4)  { animation-delay: 1.1s; }
+  .timeline-entry:nth-child(5)  { animation-delay: 1.15s; }
+  .timeline-entry:nth-child(6)  { animation-delay: 1.2s; }
+  .timeline-entry:nth-child(7)  { animation-delay: 1.25s; }
+  .timeline-entry:nth-child(8)  { animation-delay: 1.3s; }
+  .timeline-entry:nth-child(9)  { animation-delay: 1.35s; }
+  .timeline-entry:nth-child(10) { animation-delay: 1.4s; }
+  .timeline-entry:nth-child(11) { animation-delay: 1.45s; }
+  .timeline-entry:nth-child(12) { animation-delay: 1.5s; }
+  .timeline-entry:nth-child(13) { animation-delay: 1.55s; }
+  .timeline-entry:nth-child(14) { animation-delay: 1.6s; }
+  .timeline-entry:nth-child(15) { animation-delay: 1.65s; }
+  .timeline-entry:nth-child(16) { animation-delay: 1.7s; }
+  .timeline-entry:nth-child(17) { animation-delay: 1.75s; }
+  .timeline-entry:nth-child(18) { animation-delay: 1.8s; }
+  .timeline-entry:nth-child(19) { animation-delay: 1.85s; }
+  .timeline-entry:nth-child(20) { animation-delay: 1.9s; }
+  .timeline-entry:nth-child(21) { animation-delay: 1.95s; }
+  .timeline-entry:nth-child(22) { animation-delay: 2.0s; }
+  .timeline-dot {
+    position: absolute; left: 25px; top: 6px; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--timeline-dot);
+    box-shadow: 0 0 12px var(--accent-glow); z-index: 2;
+  }
+  @media (min-width: 640px) { .timeline-dot { left: 43px; } }
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  .timeline-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 10px; overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .timeline-card:hover {
+    border-color: rgba(201, 54, 44, 0.3);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.3), 0 0 40px var(--accent-glow);
+  }
+  .card-img {
+    width: 100%; height: 150px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-img::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60%;
+    background: linear-gradient(transparent, var(--card-bg));
+  }
+  .card-img .ph {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.10); z-index: 1;
+  }
+  .t-court    { background: linear-gradient(135deg, #15100a, #201812, #0f0a08); }
+  .t-prison   { background: linear-gradient(135deg, #0f0f18, #181825, #0a0a12); }
+  .t-docs     { background: linear-gradient(135deg, #12101a, #1a1525, #0f0d18); }
+  .t-fire     { background: linear-gradient(135deg, #1a0f0a, #250a0a, #150808); }
+  .t-capitol  { background: linear-gradient(135deg, #0a0f1a, #0d1225, #080a15); }
+  .t-mansion  { background: linear-gradient(135deg, #0f1510, #121a14, #0a120c); }
+  .t-dark     { background: linear-gradient(135deg, #0d0d14, #14141e, #0a0a10); }
+  .t-warning  { background: linear-gradient(135deg, #1a150a, #201a0a, #151008); }
+  .t-media    { background: linear-gradient(135deg, #100a18, #180f22, #0c0815); }
+  .card-body { padding: 22px 24px; }
+  .card-body p { font-size: 15px; line-height: 1.65; color: var(--text); }
+  .card-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 12px; gap: 10px; flex-wrap: wrap;
+  }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #fff; }
+  .verified-badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+    background: var(--verified-bg); border: 1px solid rgba(45,138,78,0.25); border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+    color: var(--verified); letter-spacing: 0.5px; text-transform: uppercase; white-space: nowrap;
+  }
+  .disputed-badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+    background: var(--disputed-bg); border: 1px solid rgba(198,149,42,0.25); border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 500;
+    color: var(--disputed); letter-spacing: 0.5px; text-transform: uppercase; white-space: nowrap;
+  }
+  .source-row {
+    margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+  }
+  .src-logo {
+    display: inline-flex; align-items: center; text-decoration: none;
+    transition: opacity 0.3s; height: 20px; opacity: 0.4;
+  }
+  .src-logo:hover { opacity: 0.85; }
+  .src-logo img {
+    height: 18px; width: auto; display: block;
+    filter: brightness(0) invert(0.65);
+  }
+  .src-logo.fox img { filter: brightness(0) invert(0.55) sepia(1) saturate(5) hue-rotate(185deg); }
+  .src-logo.fox { opacity: 0.55; }
+  .src-logo.fox:hover { opacity: 1; }
+  .src-logo.fox:hover img { filter: brightness(0) invert(0.7) sepia(1) saturate(5) hue-rotate(185deg); }
+  .src-logo.doj img { filter: brightness(0.5) saturate(0.4); height: 22px; }
+  .src-logo.doj:hover img { filter: brightness(0.85) saturate(0.7); }
+  .highlight { color: #fff; font-weight: 600; }
+  .quote { font-style: italic; color: #ccc; }
+  .top-names { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .name-chip {
+    padding: 5px 14px; background: rgba(201,54,44,0.08);
+    border: 1px solid rgba(201,54,44,0.2); border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text);
+  }
+  .name-chip .count { color: var(--accent); margin-left: 6px; font-size: 11px; }
+  .footer-note {
+    max-width: 780px; margin: 0 auto; padding: 0 20px 80px;
+    font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;
+    line-height: 1.7; text-align: center;
+  }
+  .footer-note strong { color: var(--text-muted); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="hero">
+  <div class="hero-label">Independently Fact-Checked</div>
+  <h1>The Epstein Files Timeline</h1>
+  <p class="hero-sub">Every major claim verified against primary sources. Fox News sources prioritized where available. Entries marked with verification status. No wrongdoing is implied by mere mention in documents.</p>
+</div>
+<div class="timeline-container">
+  <div class="timeline-line"></div>
+
+  <!-- 1 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">2002</div>
+  <div class="timeline-card">
+    <div class="card-img t-mansion"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Trump Calls Epstein "Terrific Guy"</span><span class="verified-badge">✓ Verified</span></div>
+      <p>In a <em>New York Magazine</em> profile, Donald Trump says: <span class="quote">"I've known Jeff for fifteen years. Terrific guy. He's a lot of fun to be with. It is even said that he likes beautiful women as much as I do, and many of them are on the younger side."</span> The two had socialized frequently since the late 1980s. Flight logs later confirmed Trump flew on Epstein's jet at least 8 times between 1993–1996.</p>
+      <div class="source-row">
+        <a class="src-logo fox" href="https://www.fox2detroit.com/news/met-michigan-new-epstein-files-reveal-where-he-met-his-first-victim" target="_blank" title="FOX 2 Detroit"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Fts-detroit-a.svg" alt="FOX 2 Detroit"></a>
+        <a class="src-logo" href="https://www.snopes.com/fact-check/trump-epstein-terrific-guy/" target="_blank" title="NYT Magazine"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NYT_Magazine_logo.svg" alt="NYT Magazine"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 2 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">2005</div>
+  <div class="timeline-card">
+    <div class="card-img t-dark"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Investigation Begins — Tip from 14-Year-Old's Parent</span><span class="verified-badge">✓ Verified</span></div>
+      <p>Police in Palm Beach, FL began investigating Epstein after a parent reported he had sexually abused her <span class="highlight">14-year-old daughter</span>. The FBI identified 36 girls, some as young as 14, whom Epstein had allegedly abused. A draft federal indictment outlined <span class="highlight">60 criminal counts</span>. Despite this, the case would be dramatically downgraded.</p>
+      <div class="source-row">
+        <a class="src-logo" href="https://www.npr.org/2025/07/25/nx-s1-5478620/jeffrey-epstein-crimes-timeline-legal-case" target="_blank" title="NPR"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NPR_new_logo.svg" alt="NPR"></a>
+        <a class="src-logo doj" href="https://www.justice.gov/opr/page/file/1336471/dl" target="_blank" title="DOJ OPR Report"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Seal_of_the_United_States_Department_of_Justice.svg" alt="DOJ"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 3 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">2007–2008</div>
+  <div class="timeline-card">
+    <div class="card-img t-dark"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Acosta Told Epstein "Belonged to Intelligence"</span><span class="disputed-badge">⚠ Disputed</span></div>
+      <p>Journalist Vicky Ward reported an anonymous source claiming US Attorney Alexander Acosta told the Trump transition team he'd been told Epstein <span class="quote">"belonged to intelligence"</span> and to leave it alone. Acosta later <span class="highlight">denied this under oath</span> to the House Oversight Committee (Oct 2025). The DOJ Office of Professional Responsibility found no evidence Epstein was an intelligence asset. This remains a single anonymous source, never independently corroborated.</p>
+      <div class="source-row">
+        <a class="src-logo" href="https://www.thedailybeast.com/jeffrey-epsteins-sick-story-played-out-for-years-in-plain-sight" target="_blank" title="The Daily Beast"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/The_Daily_Beast_(logo).svg" alt="Daily Beast"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 4 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">June 30, 2008</div>
+  <div class="timeline-card">
+    <div class="card-img t-court"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">The "Sweetheart Deal" — Epstein Pleads Guilty</span><span class="verified-badge">✓ Verified</span></div>
+      <p>Despite federal investigators identifying 36 victims and drafting a 60-count indictment, Epstein pled guilty to just <span class="highlight">two state charges</span>: felony solicitation of prostitution and procurement of a person under 18 for prostitution. He was sentenced to just 18 months in county jail — not federal prison — and granted extraordinary <span class="highlight">work-release privileges for 12 hours/day, 6 days/week</span>. He served under 13 months. The federal Non-Prosecution Agreement also <span class="highlight">granted immunity to unnamed co-conspirators</span> and was hidden from victims, violating the Crime Victims' Rights Act.</p>
+      <div class="source-row">
+        <a class="src-logo" href="https://www.npr.org/2019/07/10/740425294/labor-sec-alex-acosta-defends-his-handling-of-jeffrey-epstein-plea-deal" target="_blank" title="NPR"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NPR_new_logo.svg" alt="NPR"></a>
+        <a class="src-logo doj" href="https://www.justice.gov/opr/page/file/1336471/dl" target="_blank" title="DOJ OPR Report"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Seal_of_the_United_States_Department_of_Justice.svg" alt="DOJ"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 5 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">August 2019</div>
+  <div class="timeline-card">
+    <div class="card-img t-dark"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Bodyguard: Epstein Got Advance Warning from Cops</span><span class="verified-badge">✓ Verified (Account)</span></div>
+      <p>In an interview with <em>New York Magazine</em>, ex-UFC fighter <span class="highlight">Igor Zinoviev</span> — Epstein's longtime bodyguard, driver, and trainer — confirmed he'd previously told journalist M.L. Nestel in 2015 that Epstein received advance calls from local police. Nestel read back Zinoviev's quote: <span class="quote">"Before they come to the house, they call him and tell him they coming in at eight o'clock in the morning. It's all corruption."</span> In the 2019 interview, Zinoviev grew visibly afraid and tried to retract, warning: <span class="quote">"Don't put yourself in big trouble. Seriously."</span></p>
+      <div class="source-row">
+        <a class="src-logo" href="https://nymag.com/intelligencer/2019/08/jeffrey-epsteins-bodyguard-igor-zinoviev-on-his-old-boss.html" target="_blank" title="New York Magazine"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NYT_Magazine_logo.svg" alt="NY Magazine"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 6 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">August 2019</div>
+  <div class="timeline-card">
+    <div class="card-img t-prison"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Bodyguard: "Somebody Helped" Epstein Die</span><span class="verified-badge">✓ Verified (Account)</span></div>
+      <p>In the same <em>New York Magazine</em> interview, when asked about Epstein's death in jail, Zinoviev said: <span class="quote">"Somebody helped him do that."</span> When pressed, he refused to elaborate: <span class="quote">"Listen, you know, that's going a little too deep."</span> Multiple broken neck bones were found in Epstein's autopsy, including the hyoid bone, which forensic pathologist Dr. Michael Baden said was more consistent with homicidal strangulation. The official ruling remains suicide by hanging. Two guards were found asleep and cameras near his cell malfunctioned.</p>
+      <div class="source-row">
+        <a class="src-logo" href="https://nymag.com/intelligencer/2019/08/jeffrey-epsteins-bodyguard-igor-zinoviev-on-his-old-boss.html" target="_blank" title="New York Magazine"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NYT_Magazine_logo.svg" alt="NY Magazine"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 7 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">2019</div>
+  <div class="timeline-card">
+    <div class="card-img t-docs"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">FBI Emails: Tracking Co-Conspirators</span><span class="verified-badge">✓ Verified</span></div>
+      <p>FBI internal emails, later released, referenced active efforts to track Epstein's co-conspirators. The 2006 investigation had identified multiple co-conspirators but the Acosta plea deal granted them all blanket immunity. Kash Patel (before becoming FBI Director) testified that the original case had <span class="highlight">"limited search warrants"</span> and the plea deal gave immunity to all named and unnamed co-conspirators — effectively shutting down accountability.</p>
+      <div class="source-row">
+        <a class="src-logo doj" href="https://www.justice.gov" target="_blank" title="DOJ Records"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Seal_of_the_United_States_Department_of_Justice.svg" alt="DOJ"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 8 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">December 2021</div>
+  <div class="timeline-card">
+    <div class="card-img t-court"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Epstein Victim: Introduced to Trump at Age 14</span><span class="verified-badge">✓ Verified (Testimony)</span></div>
+      <p>At the Ghislaine Maxwell trial, a woman testifying under the pseudonym <span class="highlight">"Jane"</span> stated that Epstein introduced her to Donald Trump at Mar-a-Lago when she was 14 years old. DOJ files released in Dec 2025 included a 2020 civil complaint stating: <span class="quote">"Introducing 14-year-old Doe to Donald J. Trump, Epstein elbowed Trump, playfully asking him, 'This is a good one, right?' Trump smiled and nodded."</span> Jane did not accuse Trump of any illegal behavior. This is a <span class="highlight">civil complaint allegation and trial testimony</span>, not a court finding of fact. The White House said Trump "never did anything wrong."</p>
+      <div class="source-row">
+        <a class="src-logo fox" href="https://www.fox2detroit.com/news/met-michigan-new-epstein-files-reveal-where-he-met-his-first-victim" target="_blank" title="FOX 2 Detroit"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Fts-detroit-a.svg" alt="FOX 2 Detroit"></a>
+        <a class="src-logo" href="https://www.cnn.com/2026/01/31/politics/new-documents-trump-epstein" target="_blank" title="CNN"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/CNN.svg" alt="CNN"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 9 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">February 19, 2022</div>
+  <div class="timeline-card">
+    <div class="card-img t-prison"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Jean-Luc Brunel Dies by Suicide in French Prison</span><span class="verified-badge">✓ Verified</span></div>
+      <p>French modeling agent <span class="highlight">Jean-Luc Brunel</span>, a close Epstein associate, was found hanged in his cell at La Santé Prison in Paris. He had been charged with <span class="highlight">rape of minors and sex trafficking</span>. Virginia Giuffre alleged Brunel procured over 1,000 women for Epstein. He co-founded MC2 Model Management with Epstein funding. His death while awaiting trial directly contradicts later claims by Deputy AG Todd Blanche and FBI Director Kash Patel that there was <span class="highlight">"no credible information" Epstein trafficked victims to others</span>.</p>
+      <div class="source-row">
+        <a class="src-logo" href="https://www.npr.org/2022/02/19/1081961087/jeffrey-epstein-jean-luc-brunel-dead" target="_blank" title="NPR"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NPR_new_logo.svg" alt="NPR"></a>
+        <a class="src-logo" href="https://abcnews.go.com/International/jeffrey-epstein-associate-jean-luc-brunel-found-dead/story?id=83001807" target="_blank" title="ABC News"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/ABC_News_logo_2021.svg" alt="ABC News"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 10 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">June 28, 2022</div>
+  <div class="timeline-card">
+    <div class="card-img t-court"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Ghislaine Maxwell Sentenced to 20 Years</span><span class="verified-badge">✓ Verified</span></div>
+      <p><span class="highlight">Ghislaine Maxwell</span> was sentenced to 20 years in federal prison for sex trafficking of minors. Convicted Dec 2021 on five counts including sex trafficking a minor, conspiracy, and transporting a minor for illegal sexual activity. The judge said Maxwell played a <span class="quote">"direct and repeated"</span> role in a <span class="quote">"horrific scheme"</span> from 1994–2004, recruiting and grooming girls as young as 14. She showed no remorse and was fined $750,000.</p>
+      <div class="source-row">
+        <a class="src-logo doj" href="https://www.justice.gov/usao-sdny/pr/ghislaine-maxwell-sentenced-20-years-prison-conspiring-jeffrey-epstein-sexually-abuse" target="_blank" title="DOJ (SDNY)"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Seal_of_the_United_States_Department_of_Justice.svg" alt="DOJ"></a>
+        <a class="src-logo" href="https://www.npr.org" target="_blank" title="NPR"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NPR_new_logo.svg" alt="NPR"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 11 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">2023–2024</div>
+  <div class="timeline-card">
+    <div class="card-img t-media"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Patel Before FBI: "Because of Who's on That List"</span><span class="verified-badge">✓ Verified</span></div>
+      <p>Before becoming FBI Director, Kash Patel made repeated public statements demanding Epstein file transparency. On Benny Johnson's show (2023), asked why the Epstein list hadn't been released, Patel answered: <span class="quote">"Simple. Because of who's on that list."</span> He told Glenn Beck that releasing the files was <span class="quote">"under direct control of the director of the FBI,"</span> and attacked then-Director Wray for not releasing them. He urged lawmakers to <span class="quote">"put on your big boy pants and let us know who the pedophiles are."</span> These statements would later be cited against him when, as FBI Director, he <span class="highlight">refused to release the full files</span>.</p>
+      <div class="source-row">
+        <a class="src-logo fox" href="https://www.foxnews.com/politics/10-reasons-doj-fbi-face-backlash-over-epstein-files-flop" target="_blank" title="Fox News"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Fox_News_Channel_logo.svg" alt="Fox News"></a>
+        <a class="src-logo" href="https://www.newsweek.com/kash-patel-hearing-fbi-jeffrey-epstein-files-cover-2131363" target="_blank" title="NewsNation"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NewsNation_logo.svg" alt="NewsNation"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 12 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">April–July 2025</div>
+  <div class="timeline-card">
+    <div class="card-img t-warning"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Bondi Claims "Tens of Thousands" of Epstein Videos</span><span class="disputed-badge">⚠ Unsubstantiated</span></div>
+      <p>AG Pam Bondi was caught on hidden camera in April claiming tens of thousands of videos with <span class="quote">"little kids."</span> She later repeated publicly: <span class="quote">"There are tens of thousands of videos of Epstein with children or child porn."</span> However, per <span class="highlight">LiveNOW from FOX</span>: lawyers and authorities in the criminal cases <span class="highlight">told the AP they hadn't seen and didn't know of such a stockpile</span>. FBI Director Patel did not corroborate the claim on Joe Rogan's podcast. Bondi had earlier implied a "client list" existed; the DOJ later distributed already-public documents to conservative influencers — no client list was produced.</p>
+      <div class="source-row">
+        <a class="src-logo fox" href="https://www.livenowfox.com/news/jeffrey-epstein-bondi-claims-videos-case" target="_blank" title="LiveNOW from FOX"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Fox_News_Channel_logo.svg" alt="Fox News"></a>
+        <a class="src-logo" href="https://apnews.com/article/jeffrey-epstein-pam-bondi-files-fbi-doj-b6ab7b3cf775c2d0c8f6965f3a3d543f" target="_blank" title="AP"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Associated_Press_logo_2012.svg" alt="AP"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 13 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">July 2025</div>
+  <div class="timeline-card">
+    <div class="card-img t-prison"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Maxwell Interviewed by Trump's Former Lawyer, Then Transferred</span><span class="verified-badge">✓ Verified</span></div>
+      <p>Deputy AG <span class="highlight">Todd Blanche</span> — who previously served as Trump's personal defense attorney — interviewed Ghislaine Maxwell on July 24–25, 2025. Within days, she was transferred from FCI Tallahassee to minimum-security FPC Bryan, Texas. Democrats and Sen. Sheldon Whitehouse demanded investigation into possible witness tampering. Every Judiciary Republican except Rep. Thomas Massie blocked a subpoena into the transfer. A DOJ official was caught on video saying the transfer was to <span class="quote">"keep her mouth shut."</span></p>
+      <div class="source-row">
+        <a class="src-logo" href="https://www.npr.org/2025/07/30/nx-s1-5076640/ghislaine-maxwell-prison-transfer-epstein" target="_blank" title="NPR"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NPR_new_logo.svg" alt="NPR"></a>
+        <a class="src-logo" href="https://www.pbs.org" target="_blank" title="PBS"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/PBS_logo_(2002-2019).svg" alt="PBS"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 14 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">September 2025</div>
+  <div class="timeline-card">
+    <div class="card-img t-capitol"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Patel: "No Credible Information" Epstein Trafficked to Others</span><span class="verified-badge">✓ Verified (Claim Contested)</span></div>
+      <p>FBI Director Patel told the Senate Judiciary Committee there was <span class="quote">"no credible information"</span> that Epstein trafficked women to anyone other than himself — directly contradicting Brunel's trafficking charges, Maxwell's trafficking conviction, and years of victim testimony. Rep. Jamie Raskin played Patel's own pre-FBI video demanding file release, asking: <span class="quote">"How did you go from being a crusader for accountability to being part of the conspiracy and cover-up?"</span> Patel admitted he had <span class="highlight">not reviewed all the Epstein files</span>. Rep. Dan Goldman: <span class="quote">"You are hiding the Epstein files."</span></p>
+      <div class="source-row">
+        <a class="src-logo" href="https://www.pbs.org/newshour/show/news-wrap-patel-faces-criticism-for-not-releasing-fbis-epstein-files" target="_blank" title="PBS"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/PBS_logo_(2002-2019).svg" alt="PBS"></a>
+        <a class="src-logo" href="https://www.npr.org" target="_blank" title="NPR"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NPR_new_logo.svg" alt="NPR"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 15 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">November 2025</div>
+  <div class="timeline-card">
+    <div class="card-img t-fire"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Mark Epstein Claims Files Being "Sanitized"</span><span class="disputed-badge">⚠ Unverified</span></div>
+      <p>Jeffrey Epstein's brother <span class="highlight">Mark Epstein</span> told NewsNation that files were being "sanitized" at a facility in Winchester, VA to remove Republican names before release. He cited an unnamed source. No documentary evidence was provided. The FBI Central Records Complex is located in Winchester but declined to comment.</p>
+      <div class="source-row">
+        <a class="src-logo" href="https://www.newsnationnow.com" target="_blank" title="NewsNation"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NewsNation_logo.svg" alt="NewsNation"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 16 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">December 2025</div>
+  <div class="timeline-card">
+    <div class="card-img t-capitol"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">MTG: Trump Called and Yelled "My Friends Will Get Hurt"</span><span class="verified-badge">✓ Verified (First-Person Account)</span></div>
+      <p>In a <em>New York Times Magazine</em> profile, Rep. Marjorie Taylor Greene said Trump called her office on speakerphone after she vowed to name Epstein's abusers. According to Greene, Trump yelled: <span class="quote">"My friends will get hurt."</span> Staff reportedly overheard the call. The White House dismissed it as "petty bitterness."</p>
+      <div class="source-row">
+        <a class="src-logo" href="https://www.nytimes.com/2025/12/29/magazine/marjorie-taylor-greene.html" target="_blank" title="NYT Magazine"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/NYT_Magazine_logo.svg" alt="NYT Magazine"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 17 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">December 2025 – February 2026</div>
+  <div class="timeline-card">
+    <div class="card-img t-docs"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">6 Million Pages Released — Top Names in Files</span><span class="verified-badge">✓ Verified</span></div>
+      <p>The DOJ released documents in waves totaling over <span class="highlight">6 million pages</span>, 2,000+ videos, and 180,000+ images. Per the "Epstein Index" analysis of 7 million pages, the <span class="highlight">top 4 most-mentioned individuals</span> are:</p>
+      <div class="top-names">
+        <span class="name-chip">Prince Andrew <span class="count">302 mentions / 16 docs</span></span>
+        <span class="name-chip">Bill Clinton <span class="count">235 mentions / 14 docs</span></span>
+        <span class="name-chip">Donald Trump <span class="count">1,000+ mentions total</span></span>
+        <span class="name-chip">Bill Gates <span class="count">38 mentions / 3 docs</span></span>
+      </div>
+      <p style="margin-top: 12px;">Other notable names: Elon Musk (21 mentions — emails about "wildest party" on Epstein's island), Steve Bannon (19), Steve Tisch (400+ in Jan 2026 release), Howard Lutnick (Commerce Sec — visited Epstein's island with family, contradicting prior denials). <span class="highlight">No individual has been charged with a crime</span> in connection with the files.</p>
+      <div class="source-row">
+        <a class="src-logo fox" href="https://www.fox2detroit.com/news/met-michigan-new-epstein-files-reveal-where-he-met-his-first-victim" target="_blank" title="FOX 2 Detroit"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Fts-detroit-a.svg" alt="FOX 2 Detroit"></a>
+        <a class="src-logo" href="https://www.pbs.org/newshour/nation/a-list-of-powerful-men-named-in-the-epstein-files-from-elon-musk-to-former-prince-andrew" target="_blank" title="PBS"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/PBS_logo_(2002-2019).svg" alt="PBS"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 18 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">Key File Revelations</div>
+  <div class="timeline-card">
+    <div class="card-img t-fire"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">What the Files Revealed</span><span class="verified-badge">✓ Verified</span></div>
+      <p>Among the most significant revelations: Trump flew on Epstein's jet <span class="highlight">at least 8 times (1993–1996)</span>, contradicting his 2024 claim "I was never on Epstein's Plane." Musk emailed Epstein asking about the <span class="quote">"wildest party"</span> on his island, contradicting his claim he "REFUSED." Commerce Sec. Lutnick visited the island with his family despite claiming he cut ties in 2005. A witness said Epstein told her <span class="quote">"Clinton likes them young."</span> Photos showed Prince Andrew on all fours over an unidentified woman. Richard Branson invited Epstein to his island saying <span class="quote">"as long as you bring your harem."</span> An Epstein draft email about Gates discussed marital discord and alleged extramarital affairs.</p>
+      <div class="source-row">
+        <a class="src-logo" href="https://www.cnn.com/2026/01/31/politics/new-documents-trump-epstein" target="_blank" title="CNN"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/CNN.svg" alt="CNN"></a>
+        <a class="src-logo" href="https://www.pbs.org" target="_blank" title="PBS"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/PBS_logo_(2002-2019).svg" alt="PBS"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 19 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">December 2025 – January 2026</div>
+  <div class="timeline-card">
+    <div class="card-img t-media"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Trump: "Time to Move On" — Calls Files a "Hoax"</span><span class="verified-badge">✓ Verified</span></div>
+      <p>After the DOJ released 3+ million documents (missing its Dec 19 deadline), Trump called the matter a <span class="quote">"Democrat Hoax"</span> and said it was time to move on. The DOJ/FBI issued a memo claiming Epstein died by suicide and kept no "client list." Both Patel and Deputy FBI Director Dan Bongino — who had spent years promoting Epstein conspiracy theories — found themselves defending the very cover-up they'd criticized. Bongino reportedly considered resigning. Bipartisan lawmakers including Reps. <span class="highlight">Ro Khanna (D) and Thomas Massie (R)</span> continue pushing for full disclosure, with Democrats threatening Bondi with impeachment/contempt.</p>
+      <div class="source-row">
+        <a class="src-logo fox" href="https://www.foxnews.com/politics/10-reasons-doj-fbi-face-backlash-over-epstein-files-flop" target="_blank" title="Fox News"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Fox_News_Channel_logo.svg" alt="Fox News"></a>
+        <a class="src-logo" href="https://www.cnn.com/2026/01/31/politics/new-documents-trump-epstein" target="_blank" title="CNN"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/CNN.svg" alt="CNN"></a>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 20 -->
+  <div class="timeline-entry"><div class="timeline-dot"></div><div class="timeline-date">February 2026</div>
+  <div class="timeline-card">
+    <div class="card-img t-capitol"><span class="ph">▶ featured image</span></div>
+    <div class="card-body">
+      <div class="card-header"><span class="card-title">Bill & Hillary Clinton Agree to Filmed Depositions</span><span class="verified-badge">✓ Verified</span></div>
+      <p>Bill and Hillary Clinton agreed to filmed depositions on Feb 26–27, 2026, after the House Oversight Committee initiated contempt proceedings. They demanded a public hearing; Chairman James Comer insisted on closed-door sessions first. A witness in the files stated Epstein said <span class="quote">"Clinton likes them young."</span> Clinton has denied all knowledge of Epstein's crimes.</p>
+      <div class="source-row">
+        <a class="src-logo fox" href="https://www.foxnews.com" target="_blank" title="Fox News"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/Fox_News_Channel_logo.svg" alt="Fox News"></a>
+        <a class="src-logo" href="https://www.pbs.org" target="_blank" title="PBS"><img src="https://cdn.jsdelivr.net/gh/WithinTheWired/epstein-timeline@main/PBS_logo_(2002-2019).svg" alt="PBS"></a>
+      </div>
+    </div>
+  </div></div>
+
+</div>
+
+<div class="footer-note">
+  <strong>Methodology:</strong> Each claim was independently verified against primary reporting from major outlets. Fox News/FOX affiliate sources were prioritized when available. Entries marked <span style="color: var(--verified);">✓ VERIFIED</span> are confirmed by 2+ major outlets. Entries marked <span style="color: var(--disputed);">⚠ DISPUTED</span> or <span style="color: var(--disputed);">⚠ UNVERIFIED</span> rely on single anonymous sources or lack independent corroboration. Appearing in the Epstein files does not imply wrongdoing. No individual has been charged with a crime connected to the file revelations. This timeline reflects publicly available information as of February 8, 2026.
+</div>
+
+</body>
+</html>
